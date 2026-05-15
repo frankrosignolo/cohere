@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex IT — Enterprise Consulting & Staffing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@400;500&family=Space+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:       #17171c;
+      --ink:           #212121;
+      --deep-green:    #003c33;
+      --dark-navy:     #071829;
+      --canvas:        #ffffff;
+      --soft-stone:    #eeece7;
+      --pale-green:    #edfce9;
+      --pale-blue:     #f1f5ff;
+      --hairline:      #d9d9dd;
+      --border-light:  #e5e7eb;
+      --card-border:   #f2f2f2;
+      --muted:         #93939f;
+      --slate:         #75758a;
+      --body-muted:    #616161;
+      --action-blue:   #1863dc;
+      --coral:         #ff7759;
+      --on-dark:       #ffffff;
+
+      --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+      --font-body:    'Inter', Arial, ui-sans-serif, system-ui, sans-serif;
+      --font-mono:    'Space Mono', Arial, monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Announcement Bar ── */
+    .announcement-bar {
+      background: #000;
+      color: var(--on-dark);
+      font-size: 12px;
+      line-height: 1.4;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+    }
+    .announcement-bar a { color: var(--on-dark); text-decoration: underline; }
+    .announcement-bar button {
+      position: absolute;
+      right: 20px;
+      background: none;
+      border: none;
+      color: var(--on-dark);
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: -0.4px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--coral); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--action-blue); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-dark);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.71;
+      padding: 10px 24px;
+      border-radius: 32px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover { color: var(--action-blue); border-color: var(--action-blue); }
+    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-text {}
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.28px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -1.6px;
+      color: var(--primary);
+      margin-bottom: 28px;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--deep-green);
+    }
+    .hero-body {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--body-muted);
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 24px; }
+    .hero-media { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-card {
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card-main {
+      grid-column: 1 / -1;
+      background: var(--deep-green);
+      padding: 40px 32px;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-card-main .card-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.28px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 12px;
+    }
+    .hero-card-main .card-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--on-dark);
+      line-height: 1.2;
+      letter-spacing: -0.32px;
+    }
+    .console-dots { display: flex; gap: 6px; margin-bottom: 16px; }
+    .console-dot { width: 8px; height: 8px; border-radius: 9999px; }
+    .console-dot.red { background: #ff5f57; }
+    .console-dot.yellow { background: #febc2e; }
+    .console-dot.green { background: #28c840; }
+    .console-rows { display: flex; flex-direction: column; gap: 8px; }
+    .console-row {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .console-row .badge {
+      background: rgba(237, 252, 233, 0.15);
+      color: #9effa0;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      border: 1px solid rgba(158, 255, 160, 0.25);
+    }
+    .hero-card-sm {
+      background: var(--soft-stone);
+      padding: 28px 24px;
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-card-sm .stat {
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 400;
+      color: var(--primary);
+      letter-spacing: -0.8px;
+      line-height: 1;
+    }
+    .hero-card-sm .stat-label {
+      font-size: 14px;
+      color: var(--body-muted);
+      line-height: 1.4;
+    }
+    .hero-card-sm.navy {
+      background: var(--dark-navy);
+    }
+    .hero-card-sm.navy .stat { color: var(--on-dark); }
+    .hero-card-sm.navy .stat-label { color: rgba(255,255,255,0.55); }
+
+    /* ── Trust Strip ── */
+    .trust-strip {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 48px 40px;
+    }
+    .trust-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .trust-label {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 36px;
+      letter-spacing: 0.02em;
+    }
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+    .trust-logo {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--hairline);
+      letter-spacing: -0.3px;
+      transition: color 0.2s;
+    }
+    .trust-logo:hover { color: var(--muted); }
+
+    /* ── Services ── */
+    .services-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.28px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.8px;
+      color: var(--primary);
+      max-width: 560px;
+      margin-bottom: 64px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--hairline);
+    }
+    .service-card {
+      background: var(--canvas);
+      padding: 40px 32px;
+    }
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 24px;
+    }
+    .service-icon svg { width: 100%; height: 100%; }
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .service-body {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--body-muted);
+      margin-bottom: 28px;
+    }
+    .link-arrow {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--action-blue);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+    .link-arrow:hover { border-color: var(--action-blue); }
+
+    /* ── Dark Feature Band ── */
+    .feature-band {
+      background: var(--deep-green);
+      padding: 100px 40px;
+    }
+    .feature-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .feature-band .section-kicker { color: rgba(255,255,255,0.4); }
+    .feature-band .section-heading { color: var(--on-dark); max-width: 640px; }
+    .feature-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 64px;
+    }
+    .feature-item {}
+    .feature-number {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.28px;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 20px;
+    }
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--on-dark);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .feature-body {
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.55);
+    }
+    .feature-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 28px;
+    }
+
+    /* ── Staffing Section ── */
+    .staffing-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .staffing-left {}
+    .staffing-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--hairline);
+      align-self: start;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .staffing-tile {
+      background: var(--canvas);
+      padding: 28px 24px;
+    }
+    .staffing-tile.stone { background: var(--soft-stone); }
+    .staffing-tile.full { grid-column: 1 / -1; }
+    .staffing-tile-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.28px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .staffing-tile-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .staffing-tile-body { font-size: 14px; color: var(--body-muted); line-height: 1.5; }
+    .staffing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .chip {
+      font-size: 13px;
+      color: var(--primary);
+      border: 1px solid var(--hairline);
+      border-radius: 30px;
+      padding: 6px 14px;
+      background: transparent;
+    }
+
+    /* ── Stats ── */
+    .stats-section {
+      background: var(--soft-stone);
+      padding: 80px 40px;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 400;
+      letter-spacing: -1.2px;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-desc { font-size: 15px; color: var(--body-muted); line-height: 1.4; }
+
+    /* ── Testimonial ── */
+    .testimonial-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .testimonial-card {
+      background: var(--canvas);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 36px 32px;
+    }
+    .testimonial-quote {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .testimonial-meta { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: var(--soft-stone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .testimonial-role { font-size: 13px; color: var(--muted); }
+
+    /* ── Contact ── */
+    .contact-section {
+      background: var(--dark-navy);
+      padding: 100px 40px;
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-left .section-kicker { color: rgba(255,255,255,0.4); }
+    .contact-left .section-heading { color: var(--on-dark); max-width: 480px; margin-bottom: 24px; }
+    .contact-subtext { font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.5); }
+    .contact-form-card {
+      background: var(--canvas);
+      border-radius: 22px;
+      padding: 40px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 13px; font-weight: 500; color: var(--ink); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      color: var(--ink);
+      background: var(--canvas);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: #9b60aa; }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-full { margin-bottom: 16px; }
+    .form-submit {
+      width: 100%;
+      margin-top: 8px;
+      justify-content: center;
+      font-size: 15px;
+      padding: 14px 24px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--primary);
+      padding: 64px 40px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 32px;
+    }
+    .footer-brand .nav-logo { color: var(--on-dark); }
+    .footer-brand .nav-logo span { color: var(--coral); }
+    .footer-tagline {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.45);
+      margin-top: 16px;
+      max-width: 260px;
+    }
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--on-dark);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--on-dark); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; }
+      .hero-media { grid-template-columns: 1fr 1fr; }
+      .feature-columns { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .staffing-section { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: block; }
+      .hero { padding: 64px 20px 60px; }
+      .hero-headline { font-size: clamp(40px, 10vw, 64px); }
+      .hero-media { grid-template-columns: 1fr; }
+      .services-section,
+      .staffing-section,
+      .testimonial-section,
+      .feature-band { padding: 64px 20px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .feature-columns { grid-template-columns: 1fr; }
+      .staffing-right { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .contact-section { padding: 64px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .trust-strip { padding: 40px 20px; }
+      .trust-logos { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar" role="banner">
+    <span>Now placing senior cloud architects in under 10 days. <a href="#contact">Learn how →</a></span>
+    <button onclick="document.getElementById('announcementBar').style.display='none'" aria-label="Dismiss">×</button>
+  </div>
+
+  <!-- Nav -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">Apex<span>IT</span></a>
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#staffing">Staffing</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn-secondary">Talk to us</a>
+        <a href="#contact" class="btn-primary">Get a proposal</a>
+      </div>
+      <button class="nav-hamburger" aria-label="Open menu">
+        <svg width="20" height="16" viewBox="0 0 20 16" fill="none">
+          <path d="M0 1h20M0 8h20M0 15h20" stroke="#17171c" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-text">
+      <p class="hero-kicker">Enterprise IT — Consulting &amp; Staffing</p>
+      <h1 class="hero-headline">
+        Infrastructure<br/>
+        built to<br/>
+        <em>scale.</em>
+      </h1>
+      <p class="hero-body">
+        Apex IT partners with mid-market and enterprise organizations to modernize infrastructure, lead complex transformations, and place world-class IT talent — fast.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Request a proposal</a>
+        <a href="#services" class="btn-secondary">Explore services</a>
+      </div>
+    </div>
+
+    <div class="hero-media" aria-hidden="true">
+      <div class="hero-card hero-card-main">
+        <div>
+          <div class="card-label">Engagement Dashboard</div>
+          <div class="console-dots">
+            <div class="console-dot red"></div>
+            <div class="console-dot yellow"></div>
+            <div class="console-dot green"></div>
+          </div>
+        </div>
+        <div class="console-rows">
+          <div class="console-row">
+            <span>Cloud Migration — Phase 3</span>
+            <span class="badge">Active</span>
+          </div>
+          <div class="console-row">
+            <span>Network Security Audit</span>
+            <span class="badge">Review</span>
+          </div>
+          <div class="console-row">
+            <span>Staff Placement — Sr. DevOps × 4</span>
+            <span class="badge">Filled</span>
+          </div>
+          <div class="console-row">
+            <span>ERP Integration — SAP S/4HANA</span>
+            <span class="badge">Active</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card hero-card-sm">
+        <div class="stat">97%</div>
+        <div class="stat-label">Client retention rate<br/>over 10 years</div>
+      </div>
+      <div class="hero-card hero-card-sm navy">
+        <div class="stat">10d</div>
+        <div class="stat-label">Average time-to-fill<br/>for senior roles</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip" id="about">
+    <div class="trust-inner">
+      <p class="trust-label">Trusted by IT and operations leaders across industries</p>
+      <div class="trust-logos" aria-label="Client logos">
+        <span class="trust-logo">Meridian Health</span>
+        <span class="trust-logo">Vectara Capital</span>
+        <span class="trust-logo">NovaBridge</span>
+        <span class="trust-logo">Stratford Energy</span>
+        <span class="trust-logo">Pinnacle Logistics</span>
+        <span class="trust-logo">Arcline Manufacturing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section class="services-section" id="services" aria-label="Consulting services">
+    <p class="section-kicker">Consulting Services</p>
+    <h2 class="section-heading">Deep expertise across the enterprise IT stack.</h2>
+    <div class="services-grid" role="list">
+
+      <div class="service-card" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="10" width="32" height="20" rx="3" stroke="#003c33" stroke-width="1.5"/>
+            <path d="M12 20h16M20 14v12" stroke="#003c33" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Cloud Architecture &amp; Migration</h3>
+        <p class="service-body">Design and execute cloud-first strategies across AWS, Azure, and GCP. We scope, migrate, and optimize workloads to reduce cost and accelerate delivery.</p>
+        <a href="#contact" class="link-arrow">Learn more →</a>
+      </div>
+
+      <div class="service-card" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="12" stroke="#003c33" stroke-width="1.5"/>
+            <path d="M14 20l4 4 8-8" stroke="#003c33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Cybersecurity &amp; Compliance</h3>
+        <p class="service-body">Assess, harden, and monitor your environment against modern threats. We guide frameworks including NIST, SOC 2, ISO 27001, and HIPAA compliance programs.</p>
+        <a href="#contact" class="link-arrow">Learn more →</a>
+      </div>
+
+      <div class="service-card" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M8 32V14l12-6 12 6v18" stroke="#003c33" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect x="16" y="22" width="8" height="10" rx="1" stroke="#003c33" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Enterprise Infrastructure</h3>
+        <p class="service-body">Design resilient on-premise and hybrid network architectures. From data center refreshes to SD-WAN, we deliver infrastructure that doesn't slow your business down.</p>
+        <a href="#contact" class="link-arrow">Learn more →</a>
+      </div>
+
+      <div class="service-card" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="8" width="28" height="24" rx="3" stroke="#003c33" stroke-width="1.5"/>
+            <path d="M14 16h12M14 22h8" stroke="#003c33" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="service-title">ERP &amp; Systems Integration</h3>
+        <p class="service-body">Connect your business-critical systems — SAP, Salesforce, ServiceNow, and more — with custom integration layers that eliminate data silos and manual handoffs.</p>
+        <a href="#contact" class="link-arrow">Learn more →</a>
+      </div>
+
+      <div class="service-card" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M10 30V18l10-8 10 8v12" stroke="#003c33" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="20" cy="22" r="4" stroke="#003c33" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="service-title">IT Strategy &amp; Advisory</h3>
+        <p class="service-body">Align technology investment with business outcomes. Our vCIO and advisory practice provides board-level guidance on roadmaps, vendor selection, and digital transformation.</p>
+        <a href="#contact" class="link-arrow">Learn more →</a>
+      </div>
+
+      <div class="service-card" role="listitem">
+        <div class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 8v24M8 20h24" stroke="#003c33" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="6" stroke="#003c33" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="service-title">Managed Services &amp; NOC</h3>
+        <p class="service-body">24/7 monitoring, incident response, and proactive maintenance from a dedicated Network Operations Center. We keep your systems running so your team can focus on growth.</p>
+        <a href="#contact" class="link-arrow">Learn more →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Dark Feature Band -->
+  <section class="feature-band" aria-label="Our approach">
+    <div class="feature-band-inner">
+      <p class="section-kicker">How we work</p>
+      <h2 class="section-heading">A delivery model built around your outcomes — not our utilization.</h2>
+      <div class="feature-columns">
+        <div class="feature-item">
+          <hr class="feature-divider"/>
+          <div class="feature-number">01</div>
+          <h3 class="feature-title">Discovery &amp; Assessment</h3>
+          <p class="feature-body">We start with an honest look at your current state — architecture, team, and business goals — before recommending anything.</p>
+        </div>
+        <div class="feature-item">
+          <hr class="feature-divider"/>
+          <div class="feature-number">02</div>
+          <h3 class="feature-title">Roadmap &amp; Planning</h3>
+          <p class="feature-body">A phased plan with clear milestones, cost estimates, and risk registers. No vague statements of work.</p>
+        </div>
+        <div class="feature-item">
+          <hr class="feature-divider"/>
+          <div class="feature-number">03</div>
+          <h3 class="feature-title">Execution &amp; Delivery</h3>
+          <p class="feature-body">Embedded engineers and project managers who deliver against the plan — and communicate when things change.</p>
+        </div>
+        <div class="feature-item">
+          <hr class="feature-divider"/>
+          <div class="feature-number">04</div>
+          <h3 class="feature-title">Knowledge Transfer</h3>
+          <p class="feature-body">We build internal capability, not dependency. Every engagement ends with documentation, training, and runbooks.</p>
+        </div>
+        <div class="feature-item">
+          <hr class="feature-divider"/>
+          <div class="feature-number">05</div>
+          <h3 class="feature-title">Ongoing Partnership</h3>
+          <p class="feature-body">Retain us for advisory, managed services, or ad-hoc support. Most clients work with us for years, not months.</p>
+        </div>
+        <div class="feature-item">
+          <hr class="feature-divider"/>
+          <div class="feature-number">06</div>
+          <h3 class="feature-title">Flexible Engagement Models</h3>
+          <p class="feature-body">Fixed-fee projects, time &amp; materials, retainers, or staff augmentation — structured to match your procurement preferences.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staffing -->
+  <section class="staffing-section" id="staffing" aria-label="IT staffing">
+    <div class="staffing-left">
+      <p class="section-kicker">IT Staffing</p>
+      <h2 class="section-heading">The right engineer, the right time.</h2>
+      <p style="font-size:16px;line-height:1.6;color:var(--body-muted);margin-bottom:28px;">
+        Our staffing division places pre-vetted IT professionals on a contract, contract-to-hire, or direct basis. We don't send resumes — we send people who can start contributing on day one.
+      </p>
+      <p style="font-size:16px;line-height:1.6;color:var(--body-muted);margin-bottom:40px;">
+        Every candidate is assessed for technical depth, communication, and cultural fit before a single introduction. Our average time-to-submit is 48 hours; average time-to-fill is 10 business days.
+      </p>
+      <p class="section-kicker" style="margin-bottom:12px;">Roles we place</p>
+      <div class="staffing-chips">
+        <span class="chip">Cloud Engineers</span>
+        <span class="chip">DevOps / SRE</span>
+        <span class="chip">Network Engineers</span>
+        <span class="chip">Security Analysts</span>
+        <span class="chip">Data Engineers</span>
+        <span class="chip">Systems Architects</span>
+        <span class="chip">IT Project Managers</span>
+        <span class="chip">Help Desk / L1–L3</span>
+        <span class="chip">ERP Consultants</span>
+        <span class="chip">Infrastructure Lead</span>
+      </div>
+    </div>
+
+    <div class="staffing-right" aria-label="Staffing process overview">
+      <div class="staffing-tile stone full">
+        <div class="staffing-tile-label">Process</div>
+        <div class="staffing-tile-title">From intake to offer in 10 business days</div>
+        <div class="staffing-tile-body">We maintain an active pipeline of 2,000+ pre-screened candidates across infrastructure, security, cloud, and data disciplines.</div>
+      </div>
+      <div class="staffing-tile">
+        <div class="staffing-tile-label">Contract</div>
+        <div class="staffing-tile-title">Flexible terms</div>
+        <div class="staffing-tile-body">W-2 or 1099. Weekly, monthly, or project-based billing.</div>
+      </div>
+      <div class="staffing-tile">
+        <div class="staffing-tile-label">Vetting</div>
+        <div class="staffing-tile-title">3-step screen</div>
+        <div class="staffing-tile-body">Technical assessment, live interview, and reference check before any introduction.</div>
+      </div>
+      <div class="staffing-tile">
+        <div class="staffing-tile-label">Guarantee</div>
+        <div class="staffing-tile-title">30-day replacement</div>
+        <div class="staffing-tile-body">If the placement isn't right, we replace at no additional cost within 30 days.</div>
+      </div>
+      <div class="staffing-tile">
+        <div class="staffing-tile-label">Coverage</div>
+        <div class="staffing-tile-title">National reach</div>
+        <div class="staffing-tile-body">Remote, hybrid, and on-site placements across the US and Canada.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-section" aria-label="Company statistics">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-number">850+</div>
+        <div class="stat-desc">Engagements delivered<br/>since 2014</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">200+</div>
+        <div class="stat-desc">IT professionals<br/>placed annually</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">97%</div>
+        <div class="stat-desc">Client retention<br/>over 10 years</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">18</div>
+        <div class="stat-desc">Certified practice<br/>areas covered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <section class="testimonial-section" id="case-studies" aria-label="Client testimonials">
+    <p class="section-kicker">Client Stories</p>
+    <h2 class="section-heading">What our clients say.</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Apex IT helped us migrate 40 legacy applications to AWS in six months without a single unplanned outage. Their engineers felt like part of our team from week one."</p>
+        <div class="testimonial-meta">
+          <div class="testimonial-avatar">RK</div>
+          <div>
+            <div class="testimonial-name">Rachel Kim</div>
+            <div class="testimonial-role">VP of Infrastructure, Meridian Health</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"We needed a senior DevOps lead fast. Apex had three strong candidates in front of us within two days. The person they placed is still with us three years later."</p>
+        <div class="testimonial-meta">
+          <div class="testimonial-avatar">JL</div>
+          <div>
+            <div class="testimonial-name">James Lowe</div>
+            <div class="testimonial-role">CTO, NovaBridge Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-quote">"Their vCIO advisory practice gave our board the confidence to approve a $4M infrastructure roadmap. The ROI case was airtight and the delivery was on time."</p>
+        <div class="testimonial-meta">
+          <div class="testimonial-avatar">TP</div>
+          <div>
+            <div class="testimonial-name">Teresa Park</div>
+            <div class="testimonial-role">COO, Stratford Energy Group</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA -->
+  <section class="contact-section" id="contact" aria-label="Contact form">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="section-kicker">Get in touch</p>
+        <h2 class="section-heading">Let's talk about your next initiative.</h2>
+        <p class="contact-subtext">Whether you need a consulting engagement, a staffing partner, or just an honest second opinion on your IT roadmap — we're here to help.</p>
+      </div>
+      <div class="contact-form-card">
+        <form aria-label="Contact form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First name</label>
+              <input type="text" id="first-name" name="first-name" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last name</label>
+              <input type="text" id="last-name" name="last-name" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="work-email">Work email</label>
+              <input type="email" id="work-email" name="work-email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" placeholder="Acme Corp" required />
+            </div>
+          </div>
+          <div class="form-full form-group">
+            <label for="service">How can we help?</label>
+            <select id="service" name="service">
+              <option value="">Select a service area</option>
+              <option>Cloud Architecture &amp; Migration</option>
+              <option>Cybersecurity &amp; Compliance</option>
+              <option>Enterprise Infrastructure</option>
+              <option>ERP &amp; Systems Integration</option>
+              <option>IT Strategy &amp; Advisory</option>
+              <option>Managed Services</option>
+              <option>IT Staffing</option>
+            </select>
+          </div>
+          <div class="form-full form-group">
+            <label for="message">Tell us about your project</label>
+            <textarea id="message" name="message" placeholder="Describe your goals, timeline, or current challenges..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">Apex<span>IT</span></a>
+          <p class="footer-tagline">Enterprise IT consulting and staffing for organizations that can't afford to stand still.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Services</div>
+          <ul class="footer-links">
+            <li><a href="#services">Cloud Migration</a></li>
+            <li><a href="#services">Cybersecurity</a></li>
+            <li><a href="#services">Infrastructure</a></li>
+            <li><a href="#services">ERP Integration</a></li>
+            <li><a href="#services">IT Advisory</a></li>
+            <li><a href="#services">Managed Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Staffing</div>
+          <ul class="footer-links">
+            <li><a href="#staffing">Contract Staffing</a></li>
+            <li><a href="#staffing">Direct Hire</a></li>
+            <li><a href="#staffing">Contract-to-Hire</a></li>
+            <li><a href="#staffing">Staff Augmentation</a></li>
+            <li><a href="#staffing">Executive Search</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <ul class="footer-links">
+            <li><a href="#about">About Apex IT</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Apex IT Consulting LLC. All rights reserved.</p>
+        <p class="footer-copy">Chicago, IL · New York, NY · Austin, TX</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = 'Message sent ✓';
+      btn.style.background = '#003c33';
+      btn.disabled = true;
+    }
+  </script>
+
+</body>
+</html>
