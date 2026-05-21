@@ -192,6 +192,89 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-dark}"
     typography: "{typography.micro}"
+  line-chart:
+    backgroundColor: "{colors.canvas}"
+    lineColor: "{colors.action-blue}"
+    gridColor: "{colors.hairline}"
+    axisColor: "{colors.hairline}"
+    labelTypography: "{typography.mono-label}"
+    rounded: "{rounded.xs}"
+    padding: 24px
+  area-chart:
+    backgroundColor: "{colors.canvas}"
+    fillColor: "{colors.pale-blue}"
+    strokeColor: "{colors.action-blue}"
+    gridColor: "{colors.hairline}"
+    labelTypography: "{typography.mono-label}"
+    padding: 24px
+  bar-chart:
+    backgroundColor: "{colors.canvas}"
+    barColor: "{colors.primary}"
+    gridColor: "{colors.hairline}"
+    labelTypography: "{typography.mono-label}"
+    rounded: "{rounded.xs}"
+    padding: 24px
+  horizontal-bar-chart:
+    backgroundColor: "{colors.canvas}"
+    barColor: "{colors.deep-green}"
+    highlightColor: "{colors.coral}"
+    gridColor: "{colors.hairline}"
+    labelTypography: "{typography.mono-label}"
+    padding: 24px
+  donut-chart:
+    backgroundColor: "{colors.canvas}"
+    primaryColor: "{colors.primary}"
+    secondaryColor: "{colors.pale-blue}"
+    accentColor: "{colors.coral}"
+    trackColor: "{colors.soft-stone}"
+    labelTypography: "{typography.mono-label}"
+    centerStatTypography: "{typography.card-heading}"
+  sparkline:
+    backgroundColor: transparent
+    lineColor: "{colors.action-blue}"
+    fillColor: "{colors.pale-blue}"
+    labelTypography: "{typography.micro}"
+  scatter-plot:
+    backgroundColor: "{colors.canvas}"
+    dotColor: "{colors.primary}"
+    accentDotColor: "{colors.coral}"
+    gridColor: "{colors.hairline}"
+    labelTypography: "{typography.mono-label}"
+    padding: 24px
+  heatmap-grid:
+    backgroundColor: "{colors.canvas}"
+    cellBaseColor: "{colors.soft-stone}"
+    cellActiveColor: "{colors.deep-green}"
+    labelTypography: "{typography.mono-label}"
+    rounded: "{rounded.xs}"
+  gauge-meter:
+    backgroundColor: "{colors.canvas}"
+    trackColor: "{colors.soft-stone}"
+    fillColor: "{colors.deep-green}"
+    labelTypography: "{typography.mono-label}"
+    valueTypography: "{typography.card-heading}"
+  benchmark-bar:
+    backgroundColor: "{colors.soft-stone}"
+    barColor: "{colors.primary}"
+    highlightColor: "{colors.coral}"
+    labelTypography: "{typography.mono-label}"
+    rounded: "{rounded.xs}"
+    padding: 16px 24px
+  node-graph:
+    backgroundColor: "{colors.canvas}"
+    nodeColor: "{colors.primary}"
+    accentNodeColor: "{colors.deep-green}"
+    edgeColor: "{colors.hairline}"
+    labelTypography: "{typography.mono-label}"
+    rounded: "{rounded.sm}"
+  data-table:
+    backgroundColor: "{colors.canvas}"
+    headerBackgroundColor: "{colors.soft-stone}"
+    borderColor: "{colors.hairline}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    labelTypography: "{typography.mono-label}"
+    rounded: "{rounded.xs}"
 ---
 
 ## Overview
@@ -388,6 +471,58 @@ Rounded white form panel set against dark green or warm stone sections. Inputs a
 ### **`footer-newsletter`**
 
 Dark footer subscription block with coral "AI moves fast" label, white headline, muted legal microcopy, a single-line email field, and arrow submit marker. Footer columns use white section labels and muted links.
+
+## Charts & Visualizations
+
+All charts use flat surfaces — no drop shadows, no gradient fills on data elements. Axes and grid lines use `hairline` (`#d9d9dd`) at 1px. Data labels and tick marks always use `CohereMono` at 14px with 0.28px letter-spacing to reinforce the research-lab cadence. Chart containers sit on `canvas` white or `soft-stone` when embedded in a product-card context.
+
+### **`line-chart`**
+
+Time-series line chart for metrics such as token throughput, latency trends, or model accuracy over evaluation runs. A single `action-blue` line on a white field with hairline horizontal grid rules and `CohereMono` axis labels. Multi-series variants use `action-blue`, `coral`, and `deep-green` as the three permitted trace colors. No fill below the line; use `area-chart` when cumulative volume needs emphasis. Tooltip uses a small dark pill with white `mono-label` text.
+
+### **`area-chart`**
+
+Filled trend chart where the volume under the curve matters (e.g. cumulative API calls, training data ingested). The fill is `pale-blue` at reduced opacity; the stroke is `action-blue`. When placed on a dark-feature-band the fill inverts to a translucent white at 10–15% opacity. Axes and grid rules remain `hairline`. Use sparingly — only one series per chart to avoid competing fills.
+
+### **`bar-chart`**
+
+Vertical bar chart for category comparisons: benchmark scores across model sizes, evaluation accuracy by domain, or monthly usage by team. Bars are `primary` near-black on a white field with hairline grid lines. A second accent series uses `coral`. Bar corners use `xs` 4px radius on the top edge only. Axis labels are `CohereMono` micro; chart titles use `feature-heading`. Avoid more than 8 bars before switching to a `horizontal-bar-chart`.
+
+### **`horizontal-bar-chart`**
+
+Ranking or leaderboard layout for comparing models, products, or solutions side by side. Labels sit flush left, bars extend right, and values are displayed inline at the bar end in `CohereMono`. The leading or highlighted bar uses `coral` to mark the Cohere advantage; all others use `deep-green` or `primary`. This is the primary chart for benchmark comparison pages and competitive positioning content.
+
+### **`donut-chart`**
+
+Distribution breakdown for usage share, model routing splits, or capability coverage. The ring is thick (track weight ~12px), with `soft-stone` as the empty track and segments drawn from `primary`, `action-blue`, `coral`, and `pale-green` in order. The center holds one large `card-heading`-scale stat and a `mono-label` descriptor below it. No legend inside the chart — use a rule-separated key list beside or below the ring using `hairline` dividers.
+
+### **`sparkline`**
+
+Inline mini line chart, 48–80px tall, used inside metric cards, dashboard rows, or `product-card` blocks to show recent trend direction without axis detail. Uses `action-blue` stroke with an optional `pale-blue` fill. No axes, no labels — only a final data-point dot and an optional delta badge using `status-chip` conventions. Always paired with a primary numeric value in `card-heading` scale above it.
+
+### **`scatter-plot`**
+
+Two-axis plot for model quality vs. cost, speed vs. accuracy, or parameter count vs. benchmark score. Points are `primary` near-black circles at 6–8px diameter; the Cohere model series uses filled `coral` dots to distinguish from competitor points rendered as hollow `primary` rings. Grid lines are `hairline`; quadrant separators (if used) are `border-light` at 1px dashed. Axis labels and tick values use `CohereMono`. A minimal legend sits above the chart right-aligned using `mono-label` with colored 8px dot markers.
+
+### **`heatmap-grid`**
+
+Calendar-style or matrix grid for usage intensity, attention weights, or feature-activation patterns. Cells are square with `xs` 4px radius. Empty or zero cells use `soft-stone`; intensity ramps through `pale-green` → `deep-green` using five discrete steps rather than a continuous gradient, keeping the surface flat and printable. Row and column labels use `CohereMono` micro. This component works on both white canvas and inside dark-feature-band sections where the cell scale inverts to near-black → pale-green.
+
+### **`gauge-meter`**
+
+Single-metric radial progress indicator for capacity usage, quota consumption, or performance scores. The arc spans 270° with `soft-stone` as the empty track and `deep-green` as the filled arc. The center displays a large `card-heading`-scale value and a `mono-label` descriptor. A threshold marker line (thin white stroke) can optionally mark a warning level. Use only for one metric at a time — do not stack multiple gauges; use `donut-chart` for multi-part distributions.
+
+### **`benchmark-bar`**
+
+Leaderboard row component used in tables comparing model performance. Each row is a `soft-stone` band containing a model name in `body` left-aligned, a horizontal bar that fills proportionally, and a numeric score in `CohereMono` right-aligned. The top-ranked row (typically Cohere) uses a `coral` bar; all others use `primary` near-black. Rows are rule-separated with `hairline` and sit inside a container with `xs` radius. This component pairs with `research-table` headers for full benchmark sections.
+
+### **`node-graph`**
+
+Pipeline and agent-workflow diagram showing nodes (models, tools, data sources) connected by directed edges. Nodes are rounded rectangles with `sm` 8px radius, `primary` fill and white `mono-label` text. Agent nodes use `deep-green` fill. Tool or integration nodes use `soft-stone` fill with `ink` text. Edges are `hairline`-colored lines with small arrowheads. The canvas background is white; the component can be embedded inside `dark-feature-band` sections where node fills invert to dark translucent panels. Avoid decorative curves — straight orthogonal or 45° bent edges only.
+
+### **`data-table`**
+
+Dense structured data grid extending beyond `research-table`'s editorial use. Column headers use `soft-stone` background with `mono-label` uppercase text. Body rows alternate between `canvas` white and no fill (no zebra stripes by default — use `hairline` row rules instead). Cell text uses `body` scale; numeric cells are right-aligned in `CohereMono`. Sortable columns show a small directional chevron in `muted` color. The container has `xs` 4px radius and a 1px `hairline` outer border. Use for API reference tables, feature comparison grids, and structured research output.
 
 ## Do's and Don'ts
 
