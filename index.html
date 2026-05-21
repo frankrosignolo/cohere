@@ -641,6 +641,94 @@
     }
     .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
 
+    /* ── Charts & Visualizations ── */
+    .charts-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .chart-card {
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .chart-card-wide { grid-column: span 2; }
+    .chart-card-full { grid-column: span 3; }
+    .chart-card svg { display: block; width: 100%; }
+    .chart-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.28px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .chart-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--primary);
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+    /* Horizontal bar */
+    .h-bar-list { display: flex; flex-direction: column; gap: 10px; }
+    .h-bar-row  { display: flex; align-items: center; gap: 8px; }
+    .h-bar-label { font-family: var(--font-mono); font-size: 10px; color: var(--ink); min-width: 82px; }
+    .h-bar-track { flex: 1; background: var(--soft-stone); border-radius: 2px; height: 8px; overflow: hidden; }
+    .h-bar-fill  { height: 100%; background: var(--deep-green); border-radius: 2px; }
+    .h-bar-fill.coral { background: var(--coral); }
+    .h-bar-value { font-family: var(--font-mono); font-size: 10px; color: var(--ink); min-width: 34px; text-align: right; }
+    /* Donut */
+    .donut-wrap   { display: flex; align-items: center; gap: 20px; }
+    .donut-legend { display: flex; flex-direction: column; gap: 10px; }
+    .legend-item  { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--ink); white-space: nowrap; }
+    .legend-dot   { width: 8px; height: 8px; border-radius: 9999px; flex-shrink: 0; }
+    /* Sparklines */
+    .sparkline-cards { display: flex; flex-direction: column; gap: 10px; }
+    .spark-metric    { background: var(--soft-stone); border-radius: 4px; padding: 12px 14px 8px; }
+    .spark-value     { font-family: var(--font-display); font-size: 22px; font-weight: 400; color: var(--primary); letter-spacing: -0.4px; display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+    .spark-delta     { font-family: var(--font-mono); font-size: 10px; font-weight: 400; }
+    .spark-delta.up  { color: var(--deep-green); }
+    .spark-delta.down{ color: var(--coral); }
+    .spark-name      { font-family: var(--font-mono); font-size: 9px; color: var(--muted); margin-bottom: 6px; }
+    .spark-svg       { width: 100%; height: 30px; display: block; }
+    /* Heatmap */
+    .heatmap-wrap      { display: flex; gap: 8px; align-items: flex-start; padding-top: 4px; }
+    .heatmap-days-col  { display: flex; flex-direction: column; gap: 3px; }
+    .heatmap-days-col span { font-family: var(--font-mono); font-size: 9px; color: var(--muted); height: 14px; display: flex; align-items: center; }
+    .heatmap-grid-inner { display: grid; grid-template-rows: repeat(7, 14px); grid-auto-flow: column; gap: 3px; }
+    .heat-cell { width: 14px; height: 14px; border-radius: 2px; }
+    /* Gauge */
+    .gauge-wrap { display: flex; justify-content: center; padding-top: 4px; }
+    /* Benchmark bar */
+    .bench-list  { display: flex; flex-direction: column; gap: 2px; }
+    .bench-row   { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; }
+    .bench-row.top { background: var(--soft-stone); }
+    .bench-model { font-family: var(--font-mono); font-size: 10px; color: var(--ink); min-width: 92px; }
+    .bench-track { flex: 1; background: var(--hairline); border-radius: 2px; height: 6px; overflow: hidden; }
+    .bench-fill  { height: 100%; background: var(--primary); border-radius: 2px; }
+    .bench-fill.coral { background: var(--coral); }
+    .bench-score { font-family: var(--font-mono); font-size: 10px; color: var(--ink); min-width: 36px; text-align: right; }
+    /* Data table */
+    .data-table-wrap { overflow-x: auto; }
+    .data-table  { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .data-table th { background: var(--soft-stone); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.28px; color: var(--muted); text-align: left; padding: 10px 14px; border: 1px solid var(--hairline); white-space: nowrap; }
+    .data-table th.num { text-align: right; }
+    .data-table td { padding: 10px 14px; border: 1px solid var(--hairline); color: var(--ink); vertical-align: middle; }
+    .data-table td.num { font-family: var(--font-mono); font-size: 12px; text-align: right; }
+    .data-table .model-name { font-weight: 500; white-space: nowrap; }
+    .row-highlight td { background: #fafaf8; }
+    .status-chip-sm { font-family: var(--font-mono); font-size: 9px; padding: 2px 8px; border-radius: 9999px; border: 1px solid var(--hairline); color: var(--muted); white-space: nowrap; display: inline-block; }
+    .status-chip-sm.active { background: var(--pale-green); border-color: #b0deb0; color: var(--deep-green); }
+
     /* ── Responsive ── */
     @media (max-width: 1024px) {
       .hero { grid-template-columns: 1fr; gap: 48px; }
@@ -1074,6 +1162,414 @@
     </div>
   </section>
 
+  <!-- Charts & Visualizations -->
+  <section class="charts-section" id="charts" aria-label="Charts and visualizations">
+    <div class="charts-inner">
+      <p class="section-kicker">Design System</p>
+      <h2 class="section-heading">Charts &amp; Visualizations</h2>
+      <div class="charts-grid">
+
+        <!-- 1. Line Chart -->
+        <div class="chart-card">
+          <div class="chart-label">LINE CHART</div>
+          <div class="chart-title">Token Throughput</div>
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="40" y1="20"  x2="350" y2="20"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="55"  x2="350" y2="55"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="90"  x2="350" y2="90"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="125" x2="350" y2="125" stroke="#d9d9dd" stroke-width="1"/>
+            <text x="34" y="24"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">100k</text>
+            <text x="34" y="59"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">75k</text>
+            <text x="34" y="94"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">50k</text>
+            <text x="34" y="129" text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">25k</text>
+            <text x="65"  y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Jan</text>
+            <text x="115" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Feb</text>
+            <text x="165" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Mar</text>
+            <text x="215" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Apr</text>
+            <text x="265" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">May</text>
+            <text x="315" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Jun</text>
+            <polyline points="65,112 115,96 165,82 215,104 265,56 315,34"
+              fill="none" stroke="#1863dc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="65"  cy="112" r="3" fill="#1863dc"/>
+            <circle cx="115" cy="96"  r="3" fill="#1863dc"/>
+            <circle cx="165" cy="82"  r="3" fill="#1863dc"/>
+            <circle cx="215" cy="104" r="3" fill="#1863dc"/>
+            <circle cx="265" cy="56"  r="3" fill="#1863dc"/>
+            <circle cx="315" cy="34"  r="3" fill="#1863dc"/>
+          </svg>
+        </div>
+
+        <!-- 2. Area Chart -->
+        <div class="chart-card">
+          <div class="chart-label">AREA CHART</div>
+          <div class="chart-title">Cumulative API Calls</div>
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="40" y1="20"  x2="350" y2="20"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="55"  x2="350" y2="55"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="90"  x2="350" y2="90"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="125" x2="350" y2="125" stroke="#d9d9dd" stroke-width="1"/>
+            <text x="34" y="24"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">4B</text>
+            <text x="34" y="59"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">3B</text>
+            <text x="34" y="94"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">2B</text>
+            <text x="34" y="129" text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">1B</text>
+            <text x="65"  y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Jan</text>
+            <text x="115" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Feb</text>
+            <text x="165" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Mar</text>
+            <text x="215" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Apr</text>
+            <text x="265" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">May</text>
+            <text x="315" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="9" fill="#93939f">Jun</text>
+            <polygon points="65,118 115,108 165,92 215,72 265,46 315,26 315,125 65,125" fill="#f1f5ff"/>
+            <polyline points="65,118 115,108 165,92 215,72 265,46 315,26"
+              fill="none" stroke="#1863dc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="315" cy="26" r="3" fill="#1863dc"/>
+          </svg>
+        </div>
+
+        <!-- 3. Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-label">BAR CHART</div>
+          <div class="chart-title">Benchmark Scores by Domain</div>
+          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="40" y1="20"  x2="350" y2="20"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="55"  x2="350" y2="55"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="90"  x2="350" y2="90"  stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="40" y1="125" x2="350" y2="125" stroke="#d9d9dd" stroke-width="1"/>
+            <text x="34" y="24"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">100</text>
+            <text x="34" y="59"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">75</text>
+            <text x="34" y="94"  text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">50</text>
+            <text x="34" y="129" text-anchor="end" font-family="Space Mono,monospace" font-size="9" fill="#93939f">25</text>
+            <!-- bars: baseline y=125, range=105px. heights: Code 90%=94.5, Math 74%=77.7, RAG 96%=100.8, Tool 63%=66.2, Summ 85%=89.3 -->
+            <rect x="54"  y="30"  width="38" height="95" rx="2" fill="#17171c"/>
+            <rect x="110" y="47"  width="38" height="78" rx="2" fill="#17171c"/>
+            <rect x="166" y="24"  width="38" height="101" rx="2" fill="#17171c"/>
+            <rect x="222" y="59"  width="38" height="66" rx="2" fill="#17171c"/>
+            <rect x="278" y="36"  width="38" height="89" rx="2" fill="#17171c"/>
+            <text x="73"  y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">Code</text>
+            <text x="129" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">Math</text>
+            <text x="185" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">RAG</text>
+            <text x="241" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">Tool</text>
+            <text x="297" y="148" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">Summ</text>
+          </svg>
+        </div>
+
+        <!-- 4. Horizontal Bar Chart -->
+        <div class="chart-card">
+          <div class="chart-label">HORIZONTAL BAR</div>
+          <div class="chart-title">Model Leaderboard</div>
+          <div class="h-bar-list">
+            <div class="h-bar-row">
+              <span class="h-bar-label">Command R+</span>
+              <div class="h-bar-track"><div class="h-bar-fill coral" style="width:92%"></div></div>
+              <span class="h-bar-value">92.4</span>
+            </div>
+            <div class="h-bar-row">
+              <span class="h-bar-label">GPT-4o</span>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:87%"></div></div>
+              <span class="h-bar-value">87.1</span>
+            </div>
+            <div class="h-bar-row">
+              <span class="h-bar-label">Claude 3.5</span>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:85%"></div></div>
+              <span class="h-bar-value">85.8</span>
+            </div>
+            <div class="h-bar-row">
+              <span class="h-bar-label">Llama 3.1</span>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:79%"></div></div>
+              <span class="h-bar-value">79.3</span>
+            </div>
+            <div class="h-bar-row">
+              <span class="h-bar-label">Mistral L</span>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:73%"></div></div>
+              <span class="h-bar-value">73.0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Donut Chart -->
+        <div class="chart-card">
+          <div class="chart-label">DONUT CHART</div>
+          <div class="chart-title">API Usage by Product</div>
+          <div class="donut-wrap">
+            <!-- circumference of r=55 ≈ 345.6; segments rotated from 12 o'clock (-90°) -->
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" width="148" height="148" aria-hidden="true" style="flex-shrink:0">
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#eeece7" stroke-width="16"/>
+              <!-- Command 40% = 136.2 (gap-adjusted) -->
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#17171c"  stroke-width="16"
+                stroke-dasharray="136.2 209.4" transform="rotate(-90 80 80)"/>
+              <!-- North 28% = 94.8 -->
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#1863dc"  stroke-width="16"
+                stroke-dasharray="94.8 250.8"  transform="rotate(54 80 80)"/>
+              <!-- Rerank 20% = 67.1 -->
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#ff7759"  stroke-width="16"
+                stroke-dasharray="67.1 278.5"  transform="rotate(154.8 80 80)"/>
+              <!-- Embed 12% = 39.5 -->
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#edfce9"  stroke-width="16"
+                stroke-dasharray="39.5 306.1"  transform="rotate(226.8 80 80)"/>
+              <text x="80" y="75" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="22" fill="#17171c">2.4B</text>
+              <text x="80" y="91" text-anchor="middle" font-family="Space Mono,monospace" font-size="8.5" fill="#93939f">TOTAL CALLS</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#17171c"></span>Command 40%</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#1863dc"></span>North 28%</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#ff7759"></span>Rerank 20%</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#edfce9;border:1px solid #c0c0c0"></span>Embed 12%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Sparkline -->
+        <div class="chart-card">
+          <div class="chart-label">SPARKLINE</div>
+          <div class="chart-title">Inline Trend Indicators</div>
+          <div class="sparkline-cards">
+            <div class="spark-metric">
+              <div class="spark-value">98.7<span class="spark-delta up">+2.1%</span></div>
+              <div class="spark-name">UPTIME SLA</div>
+              <svg viewBox="0 0 120 30" class="spark-svg" aria-hidden="true">
+                <polygon points="0,22 20,18 40,20 60,12 80,14 100,6 120,4 120,30 0,30" fill="#f1f5ff"/>
+                <polyline points="0,22 20,18 40,20 60,12 80,14 100,6 120,4"
+                  fill="none" stroke="#1863dc" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="120" cy="4" r="2.5" fill="#1863dc"/>
+              </svg>
+            </div>
+            <div class="spark-metric">
+              <div class="spark-value">142ms<span class="spark-delta down">+8ms</span></div>
+              <div class="spark-name">AVG LATENCY</div>
+              <svg viewBox="0 0 120 30" class="spark-svg" aria-hidden="true">
+                <polygon points="0,8 20,12 40,14 60,10 80,18 100,16 120,22 120,30 0,30" fill="#f1f5ff"/>
+                <polyline points="0,8 20,12 40,14 60,10 80,18 100,16 120,22"
+                  fill="none" stroke="#1863dc" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="120" cy="22" r="2.5" fill="#1863dc"/>
+              </svg>
+            </div>
+            <div class="spark-metric">
+              <div class="spark-value">4.2M<span class="spark-delta up">+18%</span></div>
+              <div class="spark-name">ACTIVE USERS</div>
+              <svg viewBox="0 0 120 30" class="spark-svg" aria-hidden="true">
+                <polygon points="0,26 20,22 40,18 60,14 80,10 100,6 120,3 120,30 0,30" fill="#f1f5ff"/>
+                <polyline points="0,26 20,22 40,18 60,14 80,10 100,6 120,3"
+                  fill="none" stroke="#1863dc" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="120" cy="3" r="2.5" fill="#1863dc"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Scatter Plot -->
+        <div class="chart-card">
+          <div class="chart-label">SCATTER PLOT</div>
+          <div class="chart-title">Accuracy vs. Cost per 1M Tokens</div>
+          <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="42" y1="15"  x2="42"  y2="128" stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="42" y1="128" x2="350" y2="128" stroke="#d9d9dd" stroke-width="1"/>
+            <line x1="42" y1="50"  x2="350" y2="50"  stroke="#d9d9dd" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="42" y1="89"  x2="350" y2="89"  stroke="#d9d9dd" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="135" y1="15" x2="135" y2="128" stroke="#d9d9dd" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="228" y1="15" x2="228" y2="128" stroke="#d9d9dd" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="321" y1="15" x2="321" y2="128" stroke="#d9d9dd" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="34" y="19"  text-anchor="end" font-family="Space Mono,monospace" font-size="8" fill="#93939f">100</text>
+            <text x="34" y="54"  text-anchor="end" font-family="Space Mono,monospace" font-size="8" fill="#93939f">75</text>
+            <text x="34" y="93"  text-anchor="end" font-family="Space Mono,monospace" font-size="8" fill="#93939f">50</text>
+            <text x="42"  y="143" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">$0</text>
+            <text x="135" y="143" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">$5</text>
+            <text x="228" y="143" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">$10</text>
+            <text x="321" y="143" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">$15</text>
+            <text x="196" y="158" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#75758a">Cost per 1M tokens →</text>
+            <!-- Competitor dots (hollow) -->
+            <circle cx="295" cy="34"  r="5" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <circle cx="248" cy="52"  r="5" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <circle cx="316" cy="60"  r="5" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <circle cx="204" cy="68"  r="5" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <circle cx="160" cy="84"  r="5" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <circle cx="270" cy="72"  r="5" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <!-- Cohere dots (filled coral) -->
+            <circle cx="84"  cy="28"  r="6" fill="#ff7759"/>
+            <circle cx="64"  cy="44"  r="5" fill="#ff7759"/>
+            <!-- Legend -->
+            <circle cx="52"  cy="157" r="4" fill="#ff7759"/>
+            <text x="60"  y="160" font-family="Space Mono,monospace" font-size="8" fill="#93939f">Cohere</text>
+            <circle cx="108" cy="157" r="4" fill="none" stroke="#17171c" stroke-width="1.5"/>
+            <text x="116" y="160" font-family="Space Mono,monospace" font-size="8" fill="#93939f">Others</text>
+          </svg>
+        </div>
+
+        <!-- 8. Heatmap Grid -->
+        <div class="chart-card">
+          <div class="chart-label">HEATMAP GRID</div>
+          <div class="chart-title">API Usage Intensity — 10 Weeks</div>
+          <div class="heatmap-wrap">
+            <div class="heatmap-days-col" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span>
+              <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+            <div class="heatmap-grid-inner" id="heatmapGrid"></div>
+          </div>
+        </div>
+
+        <!-- 9. Gauge Meter -->
+        <div class="chart-card">
+          <div class="chart-label">GAUGE METER</div>
+          <div class="chart-title">Quota Utilization</div>
+          <div class="gauge-wrap">
+            <!--
+              Circle: cx=100, cy=85, r=58. Circumference=364.42
+              270° arc=273.32. 73% fill=199.52
+              rotate(135 100 85) positions arc start at 7:30
+            -->
+            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" width="200" height="150" aria-hidden="true">
+              <g transform="rotate(135 100 85)">
+                <circle cx="100" cy="85" r="58" fill="none" stroke="#eeece7" stroke-width="12"
+                  stroke-dasharray="273.32 91.10" stroke-linecap="round"/>
+                <circle cx="100" cy="85" r="58" fill="none" stroke="#003c33" stroke-width="12"
+                  stroke-dasharray="199.52 164.90" stroke-linecap="round"/>
+              </g>
+              <text x="100" y="81" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="26" fill="#17171c">73%</text>
+              <text x="100" y="97" text-anchor="middle" font-family="Space Mono,monospace" font-size="8.5" fill="#93939f">OF QUOTA USED</text>
+              <text x="59"  y="140" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">0%</text>
+              <text x="141" y="140" text-anchor="middle" font-family="Space Mono,monospace" font-size="8" fill="#93939f">100%</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 10. Benchmark Bar -->
+        <div class="chart-card">
+          <div class="chart-label">BENCHMARK BAR</div>
+          <div class="chart-title">MMLU Score Comparison</div>
+          <div class="bench-list">
+            <div class="bench-row top">
+              <span class="bench-model">Command R+</span>
+              <div class="bench-track"><div class="bench-fill coral" style="width:88.7%"></div></div>
+              <span class="bench-score">88.7</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-model">GPT-4 Turbo</span>
+              <div class="bench-track"><div class="bench-fill" style="width:86.4%"></div></div>
+              <span class="bench-score">86.4</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-model">Gemini Ultra</span>
+              <div class="bench-track"><div class="bench-fill" style="width:83.7%"></div></div>
+              <span class="bench-score">83.7</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-model">Llama 3 70B</span>
+              <div class="bench-track"><div class="bench-fill" style="width:79.1%"></div></div>
+              <span class="bench-score">79.1</span>
+            </div>
+            <div class="bench-row">
+              <span class="bench-model">Mistral L</span>
+              <div class="bench-track"><div class="bench-fill" style="width:74.2%"></div></div>
+              <span class="bench-score">74.2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Node Graph (2 cols) -->
+        <div class="chart-card chart-card-wide">
+          <div class="chart-label">NODE GRAPH</div>
+          <div class="chart-title">Agent Pipeline</div>
+          <svg viewBox="0 0 720 185" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" aria-hidden="true">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,1 L9,5 L0,9 Z" fill="#d9d9dd"/>
+              </marker>
+            </defs>
+            <!-- Edges -->
+            <line x1="135" y1="102" x2="190" y2="102" stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="320" y1="102" x2="385" y2="46"  stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="320" y1="102" x2="385" y2="100" stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="320" y1="102" x2="385" y2="154" stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="497" y1="46"  x2="560" y2="102" stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="497" y1="100" x2="560" y2="102" stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <line x1="497" y1="154" x2="560" y2="102" stroke="#d9d9dd" stroke-width="1.5" marker-end="url(#arr)"/>
+            <!-- Input node -->
+            <rect x="15"  y="82"  width="120" height="40" rx="8" fill="#17171c"/>
+            <text x="75"  y="98"  text-anchor="middle" font-family="Space Mono,monospace"       font-size="9"  fill="rgba(255,255,255,0.45)">INPUT</text>
+            <text x="75"  y="113" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="12" fill="white">User Query</text>
+            <!-- Orchestrator node -->
+            <rect x="190" y="80"  width="130" height="44" rx="8" fill="#003c33"/>
+            <text x="255" y="97"  text-anchor="middle" font-family="Space Mono,monospace"       font-size="9"  fill="rgba(255,255,255,0.4)">ORCHESTRATOR</text>
+            <text x="255" y="113" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="12" fill="white">Command R+</text>
+            <!-- Tool nodes -->
+            <rect x="385" y="28"  width="112" height="36" rx="8" fill="#eeece7"/>
+            <text x="441" y="44"  text-anchor="middle" font-family="Space Mono,monospace"       font-size="8"  fill="#93939f">TOOL</text>
+            <text x="441" y="57"  text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="11" fill="#17171c">Web Search</text>
+            <rect x="385" y="82"  width="112" height="36" rx="8" fill="#eeece7"/>
+            <text x="441" y="98"  text-anchor="middle" font-family="Space Mono,monospace"       font-size="8"  fill="#93939f">TOOL</text>
+            <text x="441" y="111" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="11" fill="#17171c">Vector DB</text>
+            <rect x="385" y="136" width="112" height="36" rx="8" fill="#eeece7"/>
+            <text x="441" y="152" text-anchor="middle" font-family="Space Mono,monospace"       font-size="8"  fill="#93939f">TOOL</text>
+            <text x="441" y="165" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="11" fill="#17171c">Calculator</text>
+            <!-- Output node -->
+            <rect x="560" y="82"  width="140" height="40" rx="8" fill="#17171c"/>
+            <text x="630" y="98"  text-anchor="middle" font-family="Space Mono,monospace"       font-size="9"  fill="rgba(255,255,255,0.45)">OUTPUT</text>
+            <text x="630" y="113" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-size="12" fill="white">Response</text>
+          </svg>
+        </div>
+
+        <!-- 12. Data Table (full width) -->
+        <div class="chart-card chart-card-full">
+          <div class="chart-label">DATA TABLE</div>
+          <div class="chart-title">Model Performance Overview</div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>MODEL</th>
+                  <th>PROVIDER</th>
+                  <th class="num">MMLU</th>
+                  <th class="num">HumanEval</th>
+                  <th class="num">CONTEXT</th>
+                  <th class="num">LATENCY</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td class="model-name">Command R+</td>
+                  <td>Cohere</td>
+                  <td class="num">88.7</td>
+                  <td class="num">75.2</td>
+                  <td class="num">128k</td>
+                  <td class="num">142 ms</td>
+                  <td><span class="status-chip-sm active">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="model-name">Command R</td>
+                  <td>Cohere</td>
+                  <td class="num">82.1</td>
+                  <td class="num">68.4</td>
+                  <td class="num">128k</td>
+                  <td class="num">89 ms</td>
+                  <td><span class="status-chip-sm active">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="model-name">GPT-4o</td>
+                  <td>OpenAI</td>
+                  <td class="num">87.1</td>
+                  <td class="num">72.8</td>
+                  <td class="num">128k</td>
+                  <td class="num">310 ms</td>
+                  <td><span class="status-chip-sm">External</span></td>
+                </tr>
+                <tr>
+                  <td class="model-name">Llama 3 70B</td>
+                  <td>Meta</td>
+                  <td class="num">79.1</td>
+                  <td class="num">61.3</td>
+                  <td class="num">8k</td>
+                  <td class="num">220 ms</td>
+                  <td><span class="status-chip-sm">External</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="footer-inner">
@@ -1129,6 +1625,21 @@
       btn.style.background = '#003c33';
       btn.disabled = true;
     }
+
+    // Heatmap: 10 weeks × 7 days, column-major (Mon→Sun per column)
+    (function () {
+      const grid = document.getElementById('heatmapGrid');
+      if (!grid) return;
+      const palette = ['#eeece7', '#d4f0ce', '#a8e4a0', '#6bc96e', '#003c33'];
+      for (let i = 0; i < 70; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'heat-cell';
+        const r = Math.random();
+        const idx = r < 0.35 ? 0 : r < 0.55 ? 1 : r < 0.72 ? 2 : r < 0.88 ? 3 : 4;
+        cell.style.background = palette[idx];
+        grid.appendChild(cell);
+      }
+    })();
   </script>
 
 </body>
